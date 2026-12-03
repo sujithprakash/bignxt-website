@@ -57,47 +57,4 @@
     };
     setTimeout(tick, 3000);
   }
-
-  // corporate page: module picker and proposal form
-  var form = document.getElementById('bn-form');
-  if (form) {
-    var $ = function (id) { return document.getElementById(id); };
-    var mods = [].slice.call(document.querySelectorAll('.bn .mod')), tray = $('bn-tray'), near = false;
-    var key = function (b) { return b.dataset.mod + ' (' + b.dataset.uni + ')'; };
-    var chosen = [];
-    var draw = function () {
-      mods.forEach(function (b) { b.setAttribute('aria-pressed', chosen.indexOf(key(b)) > -1); });
-      var ul = $('bn-picked');
-      ul.textContent = '';
-      chosen.forEach(function (c) { var li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
-      $('bn-none').hidden = chosen.length > 0;
-      $('bn-count').textContent = chosen.length + (chosen.length === 1 ? ' module' : ' modules') + ' in your stack';
-      tray.hidden = !chosen.length || near;
-      form.elements.modules.value = chosen.join('\n');
-    };
-    mods.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = key(b), n = chosen.indexOf(k);
-        if (n > -1) chosen.splice(n, 1); else chosen.push(k);
-        draw();
-      });
-    });
-    new IntersectionObserver(function (e) { near = e[0].isIntersecting; draw(); }).observe($('proposal'));
-    var mail = function () {
-      var v = form.elements, body = ['Name: ' + v.name.value, 'Email: ' + v.email.value, 'Company: ' + v.company.value, 'People to train: ' + v.size.value, '', v.need.value, '', 'Modules:', v.modules.value].join('\n');
-      location.href = 'mailto:contact@bignxt.com?subject=' + encodeURIComponent('Corporate training: ' + v.company.value) + '&body=' + encodeURIComponent(body);
-      $('bn-sent').textContent = 'Your email app should open with the request filled in. Press send there to finish, or write to contact@bignxt.com.';
-    };
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var url = form.getAttribute('action'), btn = form.querySelector('button');
-      if (!url) return mail();
-      btn.disabled = true;
-      fetch(url, { method: 'POST', body: new FormData(form) }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-        if (!j.success) throw 0;
-        $('bn-sent').textContent = 'Thank you. Your request has been sent to our team.';
-        form.reset(); chosen = []; draw();
-      }).catch(mail).then(function () { btn.disabled = false; });
-    });
-  }
 })();

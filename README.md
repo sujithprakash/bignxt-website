@@ -11,9 +11,11 @@ It has not yet been tested inside WordPress; try it on staging or a draft page f
 
 To change content, edit `source/body.html` or `source/build.py`, then run `python source/build.py` and re-zip `bignxt-home/`.
 
-## Corporate training page
+## Stackable programmes page (individuals and employers)
 
-`corporate-training.html` is the preview; `source/corporate.html` holds the copy and `CT` in `source/build.py` the stacks.
-In WordPress: create a page with slug `corporate-training` and choose the template "BIGNxt Corporate Training".
+`corporate-training.html` is the preview; `source/corporate.html` holds the copy and `source/portfolio.py` the proposed awards, CPD courses and PMI exam preparation.
+In WordPress: create a page with slug `corporate-training` and choose the template "BIGNxt Stackable Programmes".
 Proposal requests are emailed to contact@bignxt.com (filter `bignxt_proposal_to`). The site needs working outgoing mail;
 if sending fails, the form opens the visitor's email app instead. The static preview always does that.
+
+Employer logos: fill `EMPLOYERS` in `source/portfolio.py`. While it is empty the section is left out of the WordPress template.

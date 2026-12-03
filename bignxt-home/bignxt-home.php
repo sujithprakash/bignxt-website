@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: BIGNxt Home
- * Description: Adds BIGNxt Home page templates (standard, single colour, multi colour) and a Corporate Training template. Choose one on any page under Page Attributes > Template. Deactivate to roll back.
- * Version: 1.5.0
+ * Description: Adds BIGNxt Home page templates (standard, single colour, multi colour) and a Stackable Programmes template. Choose one on any page under Page Attributes > Template. Deactivate to roll back.
+ * Version: 1.7.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BIGNXT_HOME_VER', '1.5.0' );
+define( 'BIGNXT_HOME_VER', '1.7.0' );
 define( 'BIGNXT_HOME_URL', plugin_dir_url( __FILE__ ) );
 
 /** Template slug => array( label, theme class ). */
@@ -19,7 +19,7 @@ function bignxt_home_designs() {
 		'bignxt-home-2026'        => array( 'BIGNxt Home: Standard', '' ),
 		'bignxt-home-2026-single' => array( 'BIGNxt Home: Single colour', 'mono' ),
 		'bignxt-home-2026-multi'  => array( 'BIGNxt Home: Multi colour', 'multi' ),
-		'bignxt-corporate-2026'   => array( 'BIGNxt Corporate Training', '' ),
+		'bignxt-corporate-2026'   => array( 'BIGNxt Stackable Programmes', '' ),
 	);
 }
 
@@ -75,6 +75,10 @@ add_action(
 		wp_enqueue_style( 'bignxt-home-fonts', 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=Instrument+Serif:ital@1&display=swap', array(), null );
 		wp_enqueue_style( 'bignxt-home', BIGNXT_HOME_URL . 'assets/home.css', array(), BIGNXT_HOME_VER );
 		wp_enqueue_script( 'bignxt-home', BIGNXT_HOME_URL . 'assets/home.js', array(), BIGNXT_HOME_VER, true );
+		if ( 'bignxt-corporate-2026' === bignxt_home_slug() ) {
+			wp_enqueue_style( 'bignxt-stack', BIGNXT_HOME_URL . 'assets/corporate.css', array( 'bignxt-home' ), BIGNXT_HOME_VER );
+			wp_enqueue_script( 'bignxt-stack', BIGNXT_HOME_URL . 'assets/corporate.js', array( 'bignxt-home' ), BIGNXT_HOME_VER, true );
+		}
 	},
 	9999
 );
@@ -105,7 +109,7 @@ function bignxt_proposal() {
 	set_transient( $rate, $count + 1, HOUR_IN_SECONDS );
 	$body = implode(
 		"\n",
-		array( 'Name: ' . $field( 'name' ), 'Email: ' . $email, 'Company: ' . $field( 'company' ), 'People to train: ' . $field( 'size' ), '', $area( 'need' ), '', 'Modules:', $area( 'modules' ) )
+		array( 'Name: ' . $field( 'name' ), 'Email: ' . $email, 'Company: ' . $field( 'company' ), 'People to train: ' . $field( 'size' ), '', $area( 'need' ), '', 'Plan:', $area( 'modules' ) )
 	);
 	$sent = wp_mail( apply_filters( 'bignxt_proposal_to', 'contact@bignxt.com' ), 'Corporate training: ' . $field( 'company' ), $body, array( 'Reply-To: ' . $email ) );
 	$sent ? wp_send_json_success() : wp_send_json_error( null, 500 );
