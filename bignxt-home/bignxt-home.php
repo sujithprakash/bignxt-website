@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BIGNxt Home
  * Description: Adds BIGNxt Home page templates (standard, single colour, multi colour) and a Stackable Programmes template. Choose one on any page under Page Attributes > Template. Deactivate to roll back.
- * Version: 1.7.0
+ * Version: 1.8.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BIGNXT_HOME_VER', '1.7.0' );
+define( 'BIGNXT_HOME_VER', '1.8.0' );
 define( 'BIGNXT_HOME_URL', plugin_dir_url( __FILE__ ) );
 
 /** Template slug => array( label, theme class ). */

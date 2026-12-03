@@ -8,29 +8,23 @@
 <p class="sub">University certificates you can use at work now, and build towards a master’s degree.</p>
 <div class="acts"><a class="btn lt" href="{{S}}/application-form/">Apply now {{CV}}</a><a class="btn gh" href="#proposal">Train my team</a></div></div>
 </section>
-<ul class="stats"><li><b>3</b><span>Universities: GEM, AIU and Royal Roads</span></li><li><b>6</b><span>Master’s degrees to build towards</span></li><li><b>20</b><span>Planned certificates</span></li><li><b>24/7</b><span>Student support</span></li></ul>
-
 <section class="sec"><div class="w"><div class="head"><h2>Start with what you need <em>now</em></h2><p class="lead">Four ways in, from a one-day skill to a university award.</p></div>
 <div class="ways">
-<article><h3>University certificates</h3><p>Three modules from a master’s degree, planned to carry credit.</p><button type="button" class="more" data-jump="cert">See certificates {{CV}}</button></article>
-<article><h3>Postgraduate awards</h3><p>Certificates and diplomas that build towards the full degree.</p><button type="button" class="more" data-jump="dip">See awards {{CV}}</button></article>
-<article><h3>CPD (UK)</h3><p>Short courses in AI, finance, leadership and negotiation.</p><button type="button" class="more" data-jump="cpd">See CPD (UK) {{CV}}</button></article>
-<article><h3>PMI exam preparation</h3><p>Prepare for PMP®, CAPM®, PMI-ACP®, PMI-RMP® and PMI-CPMAI®.</p><button type="button" class="more" data-jump="pmi">See PMI {{CV}}</button></article>
+<button type="button" data-jump="cert"><img src="{{A}}/img/t-tech.webp" alt="" loading="lazy"><span class="n">20 programmes</span><h3>University certificates</h3><p>Three modules from a master’s degree, planned to carry credit.</p><span class="more">Explore certificates {{CV}}</span></button>
+<button type="button" data-jump="dip pgd"><img src="{{A}}/img/graduate.webp" alt="" loading="lazy"><span class="n">12 programmes</span><h3>Postgraduate awards</h3><p>Certificates and diplomas on the way to a full degree.</p><span class="more">Explore awards {{CV}}</span></button>
+<button type="button" data-jump="cpd"><img src="{{A}}/img/soft.webp" alt="" loading="lazy"><span class="n">8 courses</span><h3>CPD (UK)</h3><p>Short courses in AI, finance, leadership and negotiation.</p><span class="more">Explore CPD (UK) {{CV}}</span></button>
+<button type="button" data-jump="pmi"><img src="{{A}}/img/interview.webp" alt="" loading="lazy"><span class="n">5 courses</span><h3>PMI exam preparation</h3><p>Prepare for PMP®, CAPM®, PMI-ACP®, PMI-RMP® or PMI-CPMAI®.</p><span class="more">Explore PMI {{CV}}</span></button>
 </div></div></section>
 
 {{XEMPLOYERS}}
-<section class="sec wash" id="pathways"><div class="w">
-<div class="intro"><h2>One master’s, built in <em>blocks</em></h2><p class="lead">Finish a block, earn an award, then add the next without repeating a module.</p></div>
-<div class="tabs" role="tablist" aria-label="Pathway">{{XTABS}}</div>
-{{XPANES}}
-</div></section>
-
-<section class="sec cat plain" id="programmes"><div class="w">
-<div class="head"><h2>Find your programme</h2><p class="lead">Apply for yourself, or add programmes to a plan for your team.</p></div>
-<div class="now kinds" role="group" aria-label="Level">{{XKINDS}}</div>
-<div class="fields" role="group" aria-label="Field">{{XFIELDS}}</div>
-<ul class="grid">{{XROWS}}</ul>
-<button type="button" class="btn more-btn" id="bn-more">Show all {{CV}}</button>
+<section class="sec cat" id="programmes"><div class="w">
+<div class="seek"><h2>Find your programme</h2><label><span class="vh">Search programmes</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="bn-q" placeholder="Python, leadership, PMP" autocomplete="off"></label></div>
+<div class="cols">
+<div class="side"><fieldset><legend>Level</legend><div class="kinds">{{XKINDS}}</div></fieldset><fieldset><legend>Field</legend><div class="fields">{{XFIELDS}}</div></fieldset><fieldset><legend>University</legend><div class="unisel">{{XUNIS}}</div></fieldset></div>
+<div><p class="found" id="bn-found" role="status"></p><ul class="grid">{{XROWS}}</ul>
+<p class="none" id="bn-empty" hidden>No programme matches. <button type="button" id="bn-clear">Clear filters</button></p>
+<button type="button" class="btn more-btn" id="bn-more">Show more {{CV}}</button></div>
+</div>
 <p class="fine">Planned portfolio. Award titles, credit and progression are subject to approval by the awarding university, and CPD (UK) courses to certification. We confirm each one in writing before you enrol.</p>
 </div></section>
 

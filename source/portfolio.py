@@ -69,13 +69,23 @@ PMI = [
 # Companies whose staff have studied with BIGNxt, shown only with their permission: name, or (name, 'logo-file.webp').
 # Empty = the section is left out of WordPress; the local preview shows marked empty slots.
 EMPLOYERS = []
+def _m(d): return f'<svg viewBox="0 0 32 32" aria-hidden="true">{d}</svg>'
+# Invented brands, for layout only. Never shown in WordPress.
+SAMPLE = [
+ ('Norvane', _m('<path d="M4 28V4l24 24V4"/>')), ('Halden&amp;Co', _m('<circle cx="16" cy="16" r="12"/><path d="M16 4v24"/>')),
+ ('Lumatek', _m('<path d="M16 3v26M3 16h26M7 7l18 18M25 7 7 25"/>')), ('Orbisquare', _m('<path d="M4 4h24v24H4zM10 22l12-12"/>')),
+ ('Ferrowise', _m('<path d="M4 26 16 6l12 20zM11 26l5-9 5 9"/>')), ('Pelagio', _m('<path d="M3 12q6-8 13 0t13 0M3 22q6-8 13 0t13 0"/>')),
+ ('Quantora', _m('<circle cx="14" cy="14" r="10"/><path d="m20 20 9 9"/>')), ('Brightmoor', _m('<path d="M3 24h26M8 24a8 8 0 0 1 16 0M16 5v6M5 10l4 4M27 10l-4 4"/>')),
+ ('Vectanis', _m('<path d="m4 5 12 22L28 5M11 5l5 10 5-10"/>')), ('Solvane', _m('<path d="M26 8q-10-8-18 0t8 8 8 8-18 0"/>')),
+ ('Kestrelon', _m('<path d="M7 3v26M26 3 8 17l18 12"/>')), ('Altiva', _m('<path d="m3 27 9-16 6 9 4-6 7 13z"/>')),
+]
 def employers():
     if EMPLOYERS:
         li = ''.join(f'<li><img src="{{{{A}}}}/img/{e[1]}" alt="{esc(e[0])}" loading="lazy"></li>' if isinstance(e, tuple) else f'<li>{esc(e)}</li>' for e in EMPLOYERS)
         note = ''
     else:
-        li = '<li class="slot">Company logo</li>' * 12
-        note = '<p>Draft: add real employer names here before launch.</p>'
+        li = ''.join(f'<li>{m}<span>{n}</span></li>' for n, m in SAMPLE)
+        note = '<p>Sample logos</p>'
     s = f'<section class="emps"><div class="w"><h2>Where our learners work</h2><ul>{li}</ul>{note}</div></section>'
     return s if EMPLOYERS else '<!--draft-->' + s + '<!--/draft-->'
 
@@ -89,13 +99,14 @@ def do(t, who, dark=False):
     v = esc(f'{t} ({who})')
     return (f'<div class="do"><a class="btn{" lt" if dark else ""}" href="{{{{S}}}}/application-form/?programme={slug(t)}" aria-label="Apply now: {esc(t)}">Apply now {{{{CV}}}}</a>'
       f'<button type="button" class="add" aria-pressed="false" data-item="{v}" aria-label="Add {esc(t)} to your team plan">Add for team</button></div>')
+KIND = {'cert': 'Certificate', 'dip': 'PG certificate', 'pgd': 'PG diploma', 'ms': 'Master’s degree', 'cpd': 'CPD (UK)', 'pmi': 'PMI exam preparation'}
 def row(kind, field, t, desc, who, credit):
     w = logo(who) if who in LOGO else f'<em>{{{{CV}}}} {who}</em>'
-    c = 'Planned ' + credit if credit[0].isdigit() and kind != 'pmi' else credit
-    return f'<li class="row" data-kind="{kind}" data-field="{esc(field)}"><span class="u">{w}</span><div><h3>{esc(t)}</h3><p>{esc(desc)}</p></div><span class="cr">{c}</span>{do(t, who)}</li>'
+    c = 'Planned ' + credit if credit[0].isdigit() and kind not in ('pmi', 'ms') else credit
+    return f'<li class="row" data-kind="{kind}" data-field="{esc(field)}" data-uni="{esc(who) if who in LOGO else ""}"><span class="u">{w}</span><div class="tx"><h3>{esc(t)}</h3><p>{esc(desc)}</p><span class="cr">{KIND[kind]}</span><span class="cr">{c}</span></div>{do(t, who)}</li>'
 
 def build(cv):
-    rows, tabs, panes = [], '', ''
+    rows = []
     for n, (i, f, lab, u, c1, c2, pgc, pgd, ma) in enumerate(P):
         c, (more, core, last) = CREDIT[u], MORE[i]
         used = [m for x in [c1, c2] + more for m in x[1]] + core + last
@@ -103,19 +114,18 @@ def build(cv):
         for c_ in [c1, c2] + more: rows.append(row('cert', f, c_[0], ', '.join(c_[1]), u, c[0]))
         rows.append(row('dip', f, pgc, f'Combines {c1[0][15:]} with {c2[0][15:]}', u, c[1]))
         rows.append(row('pgd', f, pgd, 'Adds ' + ', '.join([x[0][15:] for x in more] + core), u, c[2]))
-        tabs += f'<button type="button" role="tab" id="bn-t-{i}" aria-controls="bn-p-{i}" aria-selected="{"false" if n else "true"}" tabindex="{-1 if n else 0}"><span>{esc(lab)}</span></button>'
-        def ul(mods): return '<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in mods) + '</ul>' if mods else ''
-        def box(t, cr, inner, cls=''):
-            return f'<div class="aw {cls}"><div><h3>{esc(t)}</h3>{inner}</div><div class="ft"><span class="cr">{cr if cls == "ma" else "Planned " + cr}</span>{do(t, u, cls in ("pg", "ma"))}</div></div>'
-        adds = ''.join(f'<h4>{esc(x[0])}</h4>{ul(x[1])}' for x in more) + (f'<h4>Core modules</h4>{ul(core)}' if core else '')
-        panes += (f'<div class="pane" role="tabpanel" id="bn-p-{i}" aria-labelledby="bn-t-{i}"{" hidden" if n else ""}><div class="by">{logo(u)}<span>Proposed awarding university</span></div>'
-          f'<ol class="flow"><li><b>Certificate</b><div class="pair">{box(c1[0], c[0], ul(c1[1]))}{box(c2[0], c[0], ul(c2[1]))}</div></li>'
-          f'<li><b>Postgraduate certificate</b>{box(pgc, c[1], "<h4>Combines</h4>" + ul([c1[0], c2[0]]), "di")}</li>'
-          f'<li><b>Postgraduate diploma</b>{box(pgd, c[2], "<h4>Postgraduate certificate, plus</h4>" + adds, "pg")}</li>'
-          f'<li><b>Master’s degree</b>{box(ma, c[3], "<h4>Postgraduate diploma, plus</h4>" + ul(last), "ma")}</li></ol></div>')
+        rows.append(row('ms', f, ma, 'Completes with ' + ', '.join(last), u, c[3]))
     for t, f, d, h in CPD: rows.append(row('cpd', f, t, d, 'CPD (UK)', h))
     for t, d, h in PMI: rows.append(row('pmi', 'Projects', t, d, 'PMI exam preparation', h))
-    n = lambda k: sum(f'data-kind="{k}"' in r for r in rows)
-    kinds = ''.join(f'<button type="button" data-kind="{k}" aria-pressed="{"true" if k == "cert" else "false"}">{l}<sup>{n(k)}</sup></button>' for k, l in (('cert', 'Certificates'), ('dip', 'PG certificates'), ('pgd', 'PG diplomas'), ('cpd', 'CPD (UK)'), ('pmi', 'PMI')))
-    fields = ''.join(f'<button type="button" data-field="{esc(x)}" aria-pressed="{"true" if not x else "false"}">{esc(x) or "All fields"}</button>' for x in ('', 'Data & AI', 'Finance', 'Leadership', 'Global business'))
-    return {k: v.replace('{{CV}}', cv) for k, v in {'{{XEMPLOYERS}}': employers(), '{{XTABS}}': tabs, '{{XPANES}}': panes, '{{XROWS}}': ''.join(rows), '{{XKINDS}}': kinds, '{{XFIELDS}}': fields}.items()}
+    from itertools import zip_longest
+    order = []
+    for k in KIND:
+        per = [[r for r in rows if f'data-kind="{k}"' in r and f'data-uni="{u}"' in r] for u in (G, A, R, '')]
+        order += [r for g in zip_longest(*per) for r in g if r]
+    assert len(order) == len(rows)
+    rows = order
+    def opt(attr, pairs): return ''.join(f'<button type="button" data-{attr}="{esc(k)}" aria-pressed="{"true" if not k else "false"}"><span>{esc(l)}</span></button>' for k, l in pairs)
+    kinds = opt('kind', [('', 'All levels'), ('cert', 'Certificates'), ('dip', 'PG certificates'), ('pgd', 'PG diplomas'), ('ms', 'Master’s degrees'), ('cpd', 'CPD (UK)'), ('pmi', 'PMI exam preparation')])
+    fields = opt('field', [('', 'All fields')] + [(x, x) for x in ('Data & AI', 'Finance', 'Leadership', 'Global business', 'Projects')])
+    unis = opt('uni', [('', 'All universities'), (G, 'GEM'), (A, 'AIU'), (R, 'Royal Roads')])
+    return {k: v.replace('{{CV}}', cv) for k, v in {'{{XEMPLOYERS}}': employers(), '{{XROWS}}': ''.join(rows), '{{XKINDS}}': kinds, '{{XFIELDS}}': fields, '{{XUNIS}}': unis}.items()}

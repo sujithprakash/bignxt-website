@@ -4,26 +4,36 @@
   var all = function (s) { return [].slice.call(root.querySelectorAll(s)); };
   var $ = function (id) { return document.getElementById(id); };
 
-  // catalogue filters
-  var kind = 'cert', field = '', open = false, rows = all('.row'), kinds = all('.kinds button'), fields = all('.fields button');
-  function filter() {
-    var here = rows.filter(function (r) { return r.dataset.kind === kind; });
-    fields.forEach(function (b) {
-      b.hidden = kind === 'pmi' || (b.dataset.field && !here.some(function (r) { return r.dataset.field === b.dataset.field; }));
-      b.setAttribute('aria-pressed', b.dataset.field === field);
-    });
-    kinds.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kind === kind); });
-    var hit = here.filter(function (r) { return !field || r.dataset.field === field; });
-    rows.forEach(function (r) { var n = hit.indexOf(r); r.hidden = n < 0 || (!open && n > 5); });
-    $('bn-more').hidden = open || hit.length < 7;
-    $('bn-more').firstChild.textContent = 'Show all ' + hit.length + ' ';
+  // catalogue: search and filters
+  var f = { kind: '', field: '', uni: '' }, limit = 6, rows = all('.row'), opts = all('.side button'), q = $('bn-q');
+  var text = rows.map(function (r) { return r.querySelector('.tx').textContent.toLowerCase(); });
+  function key(b) { return Object.keys(f).filter(function (k) { return k in b.dataset; })[0]; }
+  function match(i, skip) {
+    var r = rows[i].dataset;
+    return Object.keys(f).every(function (k) { return k === skip || !f[k] || f[k].split(' ').indexOf(r[k]) > -1 || f[k] === r[k]; }) &&
+      q.value.toLowerCase().split(/\s+/).every(function (w) { return text[i].indexOf(w) > -1; });
   }
-  kinds.forEach(function (b) { b.addEventListener('click', function () { kind = b.dataset.kind; field = ''; open = false; filter(); }); });
-  fields.forEach(function (b) { b.addEventListener('click', function () { field = b.dataset.field; filter(); }); });
+  function filter() {
+    var hit = 0;
+    rows.forEach(function (r, i) { var ok = match(i); if (ok) hit++; r.hidden = !ok || hit > limit; });
+    opts.forEach(function (b) {
+      var k = key(b), v = b.dataset[k];
+      b.setAttribute('aria-pressed', f[k] === v);
+      // an option that would give no results is switched off, unless it is the one chosen
+      b.disabled = !!v && f[k] !== v && !rows.some(function (r, i) { return r.dataset[k] === v && match(i, k); });
+    });
+    $('bn-found').textContent = hit + (hit === 1 ? ' programme' : ' programmes');
+    $('bn-empty').hidden = hit > 0;
+    $('bn-more').hidden = hit <= limit;
+  }
+  function reset() { f.kind = f.field = f.uni = ''; q.value = ''; limit = 6; }
+  opts.forEach(function (b) { b.addEventListener('click', function () { var k = key(b); f[k] = b.dataset[k]; limit = 6; filter(); }); });
+  q.addEventListener('input', function () { limit = 6; filter(); });
+  $('bn-clear').addEventListener('click', function () { reset(); filter(); q.focus(); });
+  $('bn-more').addEventListener('click', function () { limit += 6; filter(); });
   all('[data-jump]').forEach(function (b) {
-    b.addEventListener('click', function () { kind = b.dataset.jump; field = ''; open = false; filter(); $('programmes').scrollIntoView(); });
+    b.addEventListener('click', function () { reset(); f.kind = b.dataset.jump; filter(); $('programmes').scrollIntoView(); });
   });
-  $('bn-more').addEventListener('click', function () { open = true; filter(); });
   filter();
 
   // plan and proposal form
