@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: BIGNxt Home
- * Description: Adds three BIGNxt Home page templates (standard, single colour, multi colour). Choose one on any page under Page Attributes > Template. Deactivate to roll back.
- * Version: 1.4.0
+ * Description: Adds BIGNxt Home page templates (standard, single colour, multi colour) and a Corporate Training template. Choose one on any page under Page Attributes > Template. Deactivate to roll back.
+ * Version: 1.5.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BIGNXT_HOME_VER', '1.4.0' );
+define( 'BIGNXT_HOME_VER', '1.5.0' );
 define( 'BIGNXT_HOME_URL', plugin_dir_url( __FILE__ ) );
 
 /** Template slug => array( label, theme class ). */
@@ -19,6 +19,7 @@ function bignxt_home_designs() {
 		'bignxt-home-2026'        => array( 'BIGNxt Home: Standard', '' ),
 		'bignxt-home-2026-single' => array( 'BIGNxt Home: Single colour', 'mono' ),
 		'bignxt-home-2026-multi'  => array( 'BIGNxt Home: Multi colour', 'multi' ),
+		'bignxt-corporate-2026'   => array( 'BIGNxt Corporate Training', '' ),
 	);
 }
 
@@ -49,7 +50,10 @@ add_filter(
 add_filter(
 	'template_include',
 	function ( $template ) {
-		return bignxt_home_active() ? __DIR__ . '/template-home.php' : $template;
+		if ( ! bignxt_home_active() ) {
+			return $template;
+		}
+		return __DIR__ . ( 'bignxt-corporate-2026' === bignxt_home_slug() ? '/template-corporate.php' : '/template-home.php' );
 	},
 	9999
 );
@@ -74,3 +78,37 @@ add_action(
 	},
 	9999
 );
+
+/**
+ * Corporate proposal requests, emailed to contact@bignxt.com (change with the bignxt_proposal_to filter).
+ * No nonce: the page is served from a full-page cache and the form only sends a fixed-recipient email.
+ */
+function bignxt_proposal() {
+	$in    = wp_unslash( $_POST );
+	$field = function ( $k, $max = 150 ) use ( $in ) {
+		$v = isset( $in[ $k ] ) && is_string( $in[ $k ] ) ? $in[ $k ] : '';
+		return substr( sanitize_text_field( $v ), 0, $max );
+	};
+	$area  = function ( $k ) use ( $in ) {
+		$v = isset( $in[ $k ] ) && is_string( $in[ $k ] ) ? $in[ $k ] : '';
+		return substr( sanitize_textarea_field( $v ), 0, 4000 );
+	};
+	if ( '' !== $field( 'website' ) ) {
+		wp_send_json_success();
+	}
+	$email = sanitize_email( $field( 'email' ) );
+	$rate  = 'bignxt_prop_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? $_SERVER['REMOTE_ADDR'] : '' );
+	$count = (int) get_transient( $rate );
+	if ( ! is_email( $email ) || '' === $field( 'name' ) || '' === $field( 'company' ) || $count >= 5 ) {
+		wp_send_json_error( null, 400 );
+	}
+	set_transient( $rate, $count + 1, HOUR_IN_SECONDS );
+	$body = implode(
+		"\n",
+		array( 'Name: ' . $field( 'name' ), 'Email: ' . $email, 'Company: ' . $field( 'company' ), 'People to train: ' . $field( 'size' ), '', $area( 'need' ), '', 'Modules:', $area( 'modules' ) )
+	);
+	$sent = wp_mail( apply_filters( 'bignxt_proposal_to', 'contact@bignxt.com' ), 'Corporate training: ' . $field( 'company' ), $body, array( 'Reply-To: ' . $email ) );
+	$sent ? wp_send_json_success() : wp_send_json_error( null, 500 );
+}
+add_action( 'admin_post_nopriv_bignxt_proposal', 'bignxt_proposal' );
+add_action( 'admin_post_bignxt_proposal', 'bignxt_proposal' );

@@ -26,7 +26,7 @@ $bn = BIGNXT_HOME_URL . 'assets';
 <a href="https://bignxt.com/about-us/">About us</a>
 <button type="button" id="bn-prog" aria-expanded="false" aria-controls="bn-mega">Programmes <svg class="cv" viewBox="0 0 259 234" aria-hidden="true"><use href="#bn-cv"/></svg></button>
 <a href="#programmes" class="mob">Programmes</a>
-<a href="https://bignxt.com/universities/">Universities</a><a href="https://bignxt.com/career-services/">Careers</a><a href="https://bignxt.com/scholarships/">Scholarships</a><a href="https://bignxt.com/success-stories/">Stories</a><a href="https://bignxt.com/contact-us/">Contact</a><a href="https://lms.bignxt.com/" class="mob">Student sign in</a>
+<a href="https://bignxt.com/universities/">Universities</a><a href="https://bignxt.com/corporate-training/">For business</a><a href="https://bignxt.com/career-services/">Careers</a><a href="https://bignxt.com/scholarships/">Scholarships</a><a href="https://bignxt.com/success-stories/">Stories</a><a href="https://bignxt.com/contact-us/">Contact</a><a href="https://lms.bignxt.com/" class="mob">Student sign in</a>
 </div>
 <a class="login" href="https://lms.bignxt.com/">Sign in</a>
 <a class="apply" href="https://bignxt.com/application-form/">Apply now <svg class="cv" viewBox="0 0 259 234" aria-hidden="true"><use href="#bn-cv"/></svg></a>
@@ -132,7 +132,7 @@ $bn = BIGNXT_HOME_URL . 'assets';
 
 <footer><div class="w"><div class="fg">
 <div><img src="<?php echo esc_url( $bn ); ?>/img/logo.webp" alt="BIGNxt Education" width="170" height="47" loading="lazy"><address>128 City Road, London EC1V 2NX, United Kingdom<br><a href="tel:+971561481048">+971 56 148 1048</a><br><a href="mailto:contact@bignxt.com">contact@bignxt.com</a></address></div>
-<div><b>Explore</b><ul><li><a href="https://bignxt.com/about-us/">About us</a></li><li><a href="https://bignxt.com/universities/">Universities</a></li><li><a href="https://bignxt.com/career-services/">Career services</a></li><li><a href="https://bignxt.com/partner-with-us/">Partner with us</a></li><li><a href="https://bignxt.com/success-stories/">Success stories</a></li></ul></div>
+<div><b>Explore</b><ul><li><a href="https://bignxt.com/about-us/">About us</a></li><li><a href="https://bignxt.com/universities/">Universities</a></li><li><a href="https://bignxt.com/career-services/">Career services</a></li><li><a href="https://bignxt.com/corporate-training/">Corporate training</a></li><li><a href="https://bignxt.com/partner-with-us/">Partner with us</a></li><li><a href="https://bignxt.com/success-stories/">Success stories</a></li></ul></div>
 <div><b>Programmes</b><ul><li><a href="https://bignxt.com/bignxt-programme/master-of-business-administration/">MBA</a></li><li><a href="https://bignxt.com/bignxt-programme/dba-in-strategic-leadership/">DBA</a></li><li><a href="https://bignxt.com/bignxt-programme/msc-in-computing/">MSc in Computing</a></li><li><a href="https://bignxt.com/bignxt-programme/ms-data-science-ai/">MS Data Science &amp; AI</a></li><li><a href="https://bignxt.com/bignxt-programme/ms-in-data-analytics/">MS in Data Analytics</a></li></ul></div>
 <div><b>Follow</b><ul><li><a href="https://www.instagram.com/bignxt_edu">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61574712266539">Facebook</a></li><li><a href="https://www.linkedin.com/company/bignxt/">LinkedIn</a></li><li><a href="https://www.youtube.com/@BIGNxt_edu">YouTube</a></li></ul></div>
 </div>
