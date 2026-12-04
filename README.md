@@ -19,3 +19,7 @@ Proposal requests are emailed to contact@bignxt.com (filter `bignxt_proposal_to`
 if sending fails, the form opens the visitor's email app instead. The static preview always does that.
 
 Employer logos: fill `EMPLOYERS` in `source/portfolio.py`. While it is empty the section is left out of the WordPress template.
+
+## Pay fees page (WooCommerce, RAKBANK, Tabby, Tamara)
+
+Preview: `pay-fees.html` (sample fees). In WordPress: create a page with slug `pay-fees` and choose the template "BIGNxt Pay Fees". Fees are WooCommerce products in the category `fees`. Full setup steps: [PAYMENTS.md](PAYMENTS.md).
