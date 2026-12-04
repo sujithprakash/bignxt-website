@@ -2,14 +2,14 @@
 body.woocommerce-checkout #place_order,
 body.woocommerce-checkout .wc-block-components-checkout-place-order-button,
 body.woocommerce-cart .checkout-button,
-body.woocommerce-cart .wc-block-cart__submit-button{background:#d61124!important;border-color:#d61124!important;color:#fff!important;border-radius:99px!important;min-height:54px;font-weight:600;transition:background .2s}
+body.woocommerce-cart .wc-block-cart__submit-button{background:#ff6a13!important;border-color:#ff6a13!important;color:#fff!important;border-radius:99px!important;min-height:54px;font-weight:600;transition:background .2s}
 body.woocommerce-checkout #place_order:hover,
 body.woocommerce-checkout .wc-block-components-checkout-place-order-button:hover,
 body.woocommerce-cart .checkout-button:hover,
-body.woocommerce-cart .wc-block-cart__submit-button:hover{background:#a80d1c!important;border-color:#a80d1c!important}
-body.woocommerce-checkout .wc-block-components-radio-control__input:checked{border-color:#213e99}
-body.woocommerce-checkout .wc-block-components-radio-control__input:checked::before{background:#213e99}
+body.woocommerce-cart .wc-block-cart__submit-button:hover{background:#e2560a!important;border-color:#e2560a!important}
+body.woocommerce-checkout .wc-block-components-radio-control__input:checked{border-color:#2343a8}
+body.woocommerce-checkout .wc-block-components-radio-control__input:checked::before{background:#2343a8}
 body.woocommerce-checkout .wc-block-components-radio-control-accordion-option--checked-option-highlighted,
-body.woocommerce-checkout .wc_payment_method input:checked+label{box-shadow:inset 0 0 0 2px #213e99;border-radius:12px}
+body.woocommerce-checkout .wc_payment_method input:checked+label{box-shadow:inset 0 0 0 2px #2343a8;border-radius:12px}
 body.woocommerce-checkout .wc-block-components-text-input input:focus,
-body.woocommerce-checkout .input-text:focus{border-color:#213e99;box-shadow:0 0 0 1px #213e99}
+body.woocommerce-checkout .input-text:focus{border-color:#2343a8;box-shadow:0 0 0 1px #2343a8}

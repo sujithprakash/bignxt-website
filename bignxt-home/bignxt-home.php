@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BIGNxt Home
  * Description: Adds BIGNxt Home page templates (standard, single colour, multi colour), a Stackable Programmes template and a Pay Fees template for WooCommerce. Choose one on any page under Page Attributes > Template. Deactivate to roll back.
- * Version: 1.9.0
+ * Version: 2.0.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BIGNXT_HOME_VER', '1.9.0' );
+define( 'BIGNXT_HOME_VER', '2.0.0' );
 define( 'BIGNXT_HOME_URL', plugin_dir_url( __FILE__ ) );
 
 /** Template slug => array( label, theme class ). */
@@ -78,15 +78,16 @@ add_action(
 				}
 			}
 		}
-		wp_enqueue_style( 'bignxt-home-fonts', 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=Instrument+Serif:ital@1&display=swap', array(), null );
+		wp_enqueue_style( 'bignxt-home-fonts', 'https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap', array(), null );
 		wp_enqueue_style( 'bignxt-home', BIGNXT_HOME_URL . 'assets/home.css', array(), BIGNXT_HOME_VER );
+		wp_enqueue_style( 'bignxt-nxt', BIGNXT_HOME_URL . 'assets/nxt.css', array( 'bignxt-home' ), BIGNXT_HOME_VER );
 		wp_enqueue_script( 'bignxt-home', BIGNXT_HOME_URL . 'assets/home.js', array(), BIGNXT_HOME_VER, true );
 		if ( 'bignxt-corporate-2026' === bignxt_home_slug() ) {
-			wp_enqueue_style( 'bignxt-stack', BIGNXT_HOME_URL . 'assets/corporate.css', array( 'bignxt-home' ), BIGNXT_HOME_VER );
+			wp_enqueue_style( 'bignxt-stack', BIGNXT_HOME_URL . 'assets/corporate.css', array( 'bignxt-nxt' ), BIGNXT_HOME_VER );
 			wp_enqueue_script( 'bignxt-stack', BIGNXT_HOME_URL . 'assets/corporate.js', array( 'bignxt-home' ), BIGNXT_HOME_VER, true );
 		}
 		if ( 'bignxt-pay-2026' === bignxt_home_slug() ) {
-			wp_enqueue_style( 'bignxt-stack', BIGNXT_HOME_URL . 'assets/corporate.css', array( 'bignxt-home' ), BIGNXT_HOME_VER );
+			wp_enqueue_style( 'bignxt-stack', BIGNXT_HOME_URL . 'assets/corporate.css', array( 'bignxt-nxt' ), BIGNXT_HOME_VER );
 			wp_enqueue_style( 'bignxt-pay', BIGNXT_HOME_URL . 'assets/pay.css', array( 'bignxt-stack' ), BIGNXT_HOME_VER );
 		}
 	},
@@ -126,6 +127,25 @@ function bignxt_proposal() {
 }
 add_action( 'admin_post_nopriv_bignxt_proposal', 'bignxt_proposal' );
 add_action( 'admin_post_bignxt_proposal', 'bignxt_proposal' );
+
+/** Footer newsletter sign-ups, emailed to contact@bignxt.com (change with the bignxt_subscribe_to filter). */
+function bignxt_subscribe() {
+	$in    = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification -- cached pages; fixed-recipient email only.
+	$email = isset( $in['email'] ) && is_string( $in['email'] ) ? sanitize_email( substr( $in['email'], 0, 150 ) ) : '';
+	if ( ! empty( $in['website'] ) ) {
+		wp_send_json_success();
+	}
+	$rate  = 'bignxt_sub_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? $_SERVER['REMOTE_ADDR'] : '' );
+	$count = (int) get_transient( $rate );
+	if ( ! is_email( $email ) || $count >= 5 ) {
+		wp_send_json_error( null, 400 );
+	}
+	set_transient( $rate, $count + 1, HOUR_IN_SECONDS );
+	$sent = wp_mail( apply_filters( 'bignxt_subscribe_to', 'contact@bignxt.com' ), 'Newsletter sign-up', 'Please add ' . $email . ' to the BIGNxt newsletter (intake dates, programme news and career advice).', array( 'Reply-To: ' . $email ) );
+	$sent ? wp_send_json_success() : wp_send_json_error( null, 500 );
+}
+add_action( 'admin_post_nopriv_bignxt_subscribe', 'bignxt_subscribe' );
+add_action( 'admin_post_bignxt_subscribe', 'bignxt_subscribe' );
 
 /*
  * Pay Fees page and WooCommerce checkout.

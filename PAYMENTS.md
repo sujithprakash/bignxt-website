@@ -1,6 +1,6 @@
 # Online payments on bignxt.com: setup guide
 
-The BIGNxt Home plugin (v1.9.0) adds a **Pay fees** page. Students choose a fee, add their application or student ID, and pay at the WooCommerce checkout by card (RAKBANK), Tabby or Tamara.
+The BIGNxt Home plugin (v2.0.0) adds a **Pay fees** page. Students choose a fee, add their application or student ID, and pay at the WooCommerce checkout by card (RAKBANK), Tabby or Tamara.
 
 Do the steps in order on a **staging copy** of the site first, and take a full backup before touching the live site.
 
@@ -66,7 +66,7 @@ What the plugin adds at checkout:
 
 - A "Pay now" button empties the cart and adds just that fee, so each payment is for one item.
 - An optional **Application or student ID** field. It shows on the order in WooCommerce > Orders.
-- Red "Place order" button and BIGNxt blue for selected options.
+- Orange "Place order" button and BIGNxt blue for selected options.
 
 ## 7. Test before going live
 
