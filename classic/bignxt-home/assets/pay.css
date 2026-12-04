@@ -1,0 +1,43 @@
+/* Pay fees page. Loaded after home.css and corporate.css. */
+.bn .hero.pay{height:clamp(600px,46vw,740px)}
+.bn .how{display:grid;gap:12px;margin-top:32px;font-size:18px;line-height:1.35}
+.bn .how li{display:flex;align-items:center;gap:14px}
+.bn .how b{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--cta);font-size:16px}
+
+.bn .fees{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.bn .fee{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 28px 28px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.bn .fee::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--blue)}
+.bn .fee:nth-child(4n+2)::before{background:var(--cta)}
+.bn .fee:nth-child(4n+3)::before{background:var(--deep)}
+.bn .fee:nth-child(4n+4)::before{background:var(--mute)}
+.bn .fee:hover{border-color:var(--blue);box-shadow:0 18px 40px rgba(14,27,77,.15);transform:translateY(-4px)}
+.bn .fee h3{font-size:24px;letter-spacing:-.03em;line-height:1.2}
+.bn .fee p{color:var(--mute);margin-top:10px;flex:1}
+.bn .amt{margin:26px 0 22px;padding-top:20px;border-top:1px solid var(--line)}
+.bn .amt b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--deep)}
+.bn .amt small{display:block;margin-top:6px;color:var(--mute);font-size:15px}
+.bn .fee .btn{width:100%}
+.bn .fee .btn:hover .cv{transform:translateX(5px)}
+.bn .soon{background:var(--tint);border-radius:var(--r);padding:28px 32px;font-size:18px;max-width:70ch}
+.bn .soon a,.bn .faqs p a{color:var(--blue);text-decoration:underline}
+.bn .sample{margin-top:18px;color:var(--mute);font-size:15px}
+
+.bn .paywith{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bn .invoice,.bn .methods{border-radius:var(--r);padding:clamp(32px,4vw,56px)}
+.bn .invoice{position:relative;overflow:hidden;background:var(--deep);color:#fff}
+.bn .invoice>.cv{position:absolute;right:-30px;bottom:-30px;width:220px;height:auto;opacity:.12;color:#fff}
+.bn .invoice h2,.bn .methods h2{font-size:clamp(28px,3vw,40px);position:relative}
+.bn .invoice p{position:relative;margin:16px 0 30px;max-width:44ch;color:rgba(255,255,255,.86)}
+.bn .invoice :focus-visible{outline-color:#fff}
+.bn .methods{background:var(--tint)}
+.bn .methods dl{margin-top:22px}
+.bn .methods dl div{border-top:1px solid var(--line);padding:18px 0}
+.bn .methods dl div:last-child{padding-bottom:0}
+.bn .methods dt{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.bn .methods dd{margin:6px 0 0;color:var(--mute)}
+
+@media(max-width:860px){
+.bn .hero.pay{height:auto}
+.bn .paywith{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){.bn .how{font-size:16px}.bn .amt b{font-size:30px}}
